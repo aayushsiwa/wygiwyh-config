@@ -1,0 +1,5 @@
+Date,Payment type,Transaction description,Category,Sub-category,Amount,Currency
+"17 Dec, 2026",Some Type,Some Description,Cashback and Rewards,Cashback and rewards (other),12.25,INR
+"13 Dec, 2026",Some Type,Some Description,Transport,Transport (other),-299.05,INR
+"13 Dec, 2026",Some Type,Some Description,Services,Services (other),-200.00,INR
+"11 Dec, 2026",Some Type,Some Description,Payment Received,Payment received (other),1224.75,INR

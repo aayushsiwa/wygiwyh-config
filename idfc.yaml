@@ -1,0 +1,45 @@
+settings:
+  file_type: csv
+  delimiter: ","
+  encoding: utf-8
+  skip_lines: 0
+  importing: transactions
+  trigger_transaction_rules: true
+  skip_errors: false
+
+mapping:
+  type:
+    target: type
+    source: Amount
+    detection_method: sign
+
+  date:
+    target: date
+    source: Date
+    format: "%d %b, %Y"
+    required: true
+
+  reference_date:
+    target: reference_date
+    source: Date
+    format: "%d %b, %Y"
+    required: true
+
+  amount:
+    target: amount
+    source: Amount
+    required: true
+
+  description:
+    target: description
+    source: Transaction description
+    transformations:
+      - type: merge
+        fields:
+          - Payment type
+          - Transaction description
+        separator: " | "
+
+  category:
+    target: category
+    source: Category
