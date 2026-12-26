@@ -1,0 +1,53 @@
+settings:
+  file_type: csv
+  delimiter: ","
+  encoding: utf-8
+  skip_lines: 0
+  importing: transactions
+  trigger_transaction_rules: true
+  skip_errors: true
+
+mapping:
+  date:
+    target: date
+    source: Date
+    format: "%d-%m-%Y"
+    required: true
+
+  reference_date:
+    target: reference_date
+    source: Date
+    format: "%d-%m-%Y"
+
+  description:
+    target: description
+    source: Description
+    required: true
+
+  amount:
+    target: amount
+    source: Amount
+    required: true
+    transformations:
+      - type: replace
+        pattern: ","
+        replacement: ""
+
+  category:
+    target: category
+    source: Category
+
+  type:
+    target: type
+    source: Amount
+    required: true
+    detection_method: sign
+
+deduplication:
+  - type: compare
+    fields:
+      - date
+      - amount
+      - description
+      - account
+    match_type: strict
