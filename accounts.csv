@@ -1,0 +1,8 @@
+Account Name,Account Group,Currency,Is Asset,Is Archived
+KKBK,Banking,INR,false,false
+IDFC,Banking,INR,false,false
+GROWW,Investments,INR,true,false
+Deposits,Investments,INR,true,false
+Gold,Investments,INR,true,false
+KKBK CC,Credit Cards,INR,false,false
+IDFC CC,Credit Cards,INR,false,false

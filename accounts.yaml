@@ -1,0 +1,32 @@
+settings:
+  file_type: csv
+  delimiter: ","
+  encoding: utf-8
+  skip_lines: 0
+  importing: accounts
+  skip_errors: false
+
+mapping:
+  account_name:
+    target: account_name
+    source: Account Name
+    required: true
+
+  account_group:
+    target: account_group
+    source: Account Group
+    type: name
+    create: true
+    required: true
+
+  account_currency:
+    target: account_currency
+    source: Currency
+    type: code
+    required: true
+
+  account_is_asset:
+    target: account_is_asset
+    source: Is Asset
+    required: true
+
