@@ -1,0 +1,72 @@
+settings:
+  file_type: csv
+  delimiter: ","
+  encoding: utf-8
+  skip_lines: 0
+  importing: transactions
+  trigger_transaction_rules: true
+  skip_errors: true
+
+mapping:
+  date:
+    target: date
+    source: Transaction Date
+    format: "%d-%m-%Y %H:%M:%S"
+    required: true
+
+  reference_date:
+    target: reference_date
+    source: Value Date
+    format: "%d-%m-%Y"
+
+  description:
+    target: description
+    source: Description
+    required: true
+
+  amount:
+    target: amount
+    required: true
+    transformations:
+      - type: merge
+        fields:
+          - Debit
+          - Credit
+
+      - type: replace
+        pattern: ","
+        replacement: ""
+
+  type:
+    target: type
+    source: Debit
+    required: true
+    detection_method: sign
+    transformations:
+      - type: regex
+        # if some number is present, treat as paid
+        pattern: '\d+'
+        replacement: "-"
+      # if no number is present, treat as unpaid
+      - type: regex
+        pattern: "^$"
+        replacement: "+"
+
+  internal_id:
+    target: internal_id
+    transformations:
+      - type: merge
+        fields:
+          - Sl. No.
+          - Chq /Ref No.
+        separator: "-"
+
+deduplication:
+  - type: compare
+    fields:
+      - date
+      - amount
+      - description
+      - account
+      - internal_id
+    match_type: strict
