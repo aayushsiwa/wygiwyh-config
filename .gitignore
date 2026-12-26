@@ -1,0 +1,5 @@
+/
+.env
+cc_script/**.csv
+cc_script/venv
+cc_script/**/**.pdf
